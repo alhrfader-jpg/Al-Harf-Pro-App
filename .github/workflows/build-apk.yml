@@ -13,7 +13,9 @@ jobs:
           distribution: "temurin"
           java-version: "21"
       - run: npm install @capacitor/core @capacitor/cli @capacitor/android && npx cap add android && mkdir -p android/app/src/main/res/drawable && cp public/icon-512.png android/app/src/main/res/drawable/ic_launcher.png || true && npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - run: |
+          echo 'subprojects { configurations.all { resolutionStrategy { force "org.jetbrains.kotlin:kotlin-stdlib:1.8.22", "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22", "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22" } } }' >> android/build.gradle
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: AlHarfPro-APK
